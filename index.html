@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayFlow — Try the Evergreen Planner Free Online</title>
+  <meta name="description" content="Try DayFlow free right in your browser: undated daily planner, weekly habit grid, and 50/30/20 budget tracker. Upgrade once for the full offline bundle + 4 printable A4 templates." />
+  <meta property="og:title" content="DayFlow — Evergreen Planner Free Trial" />
+  <meta property="og:description" content="No signup required. Try the daily planner, habit tracker, and budget tool free online." />
+  <meta property="og:image" content="dayflow-cover.jpg" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --subtle: #efefe9;
+      --border: #e2e2dc;
+      --text: #1c1917;
+      --muted: #5c5953;
+      --accent: #2f5d50;
+      --accent-dark: #23473d;
+      --accent-soft: #e6f0ec;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: background 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--subtle); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; padding: 48px 0 44px; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding: 32px 0; gap: 24px; } }
+    h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
+    .hero p { font-size: 16px; color: var(--muted); margin: 0 0 24px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .cover { width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 40px -22px rgba(28, 25, 23, 0.25); display: block; }
+
+    section { padding: 42px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 680px) { .compare { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .card.featured { border: 1.5px solid var(--accent); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .price { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 14px; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+    li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 8px; }
+
+    .setup-msg {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 12.5px;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 390px; width: 100%; max-height: 92vh; overflow-y: auto;
+      padding: 22px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .modal-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .qr-frame {
+      width: 100%; max-width: 260px; margin: 0 auto 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff;
+      overflow: hidden; font-size: 12px; color: var(--muted);
+    }
+    .qr-frame img { width: 100%; height: auto; display: block; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo"><span class="mark">D</span> DayFlow</a>
+      <a href="trial-planner.html" class="btn btn-primary btn-sm">Launch Free Trial</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Plan your day, habits &amp; budget — undated, calm, yours forever.</h1>
+        <p>Try the interactive DayFlow web app free right now with no signup or credit card. Like it? Grab the full offline bundle with all 4 printable A4 templates for one small payment.</p>
+        <div class="cta">
+          <a href="trial-planner.html" class="btn btn-primary">Try Free Live Demo</a>
+          <a href="#bundle" class="btn btn-outline">See Full Bundle ($9 / RM 29)</a>
+        </div>
+        <div class="note">No login required · Data stays privately in your own browser</div>
+      </div>
+      <div>
+        <img src="dayflow-cover.jpg" alt="DayFlow printable planner sheets and digital app preview" class="cover" />
+      </div>
+    </header>
+
+    <section id="bundle">
+      <h2>Free Trial vs. Full Evergreen Bundle</h2>
+      <p class="lead">Test DayFlow online first. Upgrade once when you want the offline download and printable PDF sheets.</p>
+      <div class="compare">
+        <div class="card">
+          <span class="tag">Try Free</span>
+          <div class="price">$0 <span>online preview</span></div>
+          <ul>
+            <li>Daily Focus Planner &amp; Top-3 Tasks</li>
+            <li>Weekly Habit Streak Grid</li>
+            <li>50/30/20 Budget Tracker (5 currencies)</li>
+            <li>Dark mode &amp; private browser storage</li>
+          </ul>
+          <a href="trial-planner.html" class="btn btn-outline" style="width:100%;">Open Free Trial Now</a>
+        </div>
+        <div class="card featured">
+          <span class="tag">Full Bundle · Lifetime</span>
+          <div class="price">$9 <span>/ RM 29 one-time</span></div>
+          <ul>
+            <li>Everything in the interactive planner (offline file)</li>
+            <li><strong>4 Undated A4 Print-Ready PDF Templates:</strong> Daily, Weekly, Monthly Budget &amp; 30-Day Habit Grid</li>
+            <li>Downloadable offline files — keep forever even if you cancel any browser or host</li>
+            <li>Unlimited prints forever — never expires</li>
+          </ul>
+          <a href="#bundle" class="btn btn-primary buy-link" style="width:100%;">Get the Full Bundle</a>
+          <div id="setup-msg" class="setup-msg">
+            Checkout link not connected yet — paste your Gumroad / Payhip / Shopee URL into <code>CHECKOUT_URL</code> inside <code>index.html</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr"></span> DayFlow. Evergreen Digital Planners.</span>
+      <span>
+        <a id="feedback-link" href="#bundle" style="text-decoration:underline;margin-right:12px;">Send Feedback</a>
+        Undated · Zero subscriptions · Zero cloud tracking.
+      </span>
+    </footer>
+  </div>
+
+  <!-- Personal TNG / DuitNow QR Checkout Modal -->
+  <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal-card">
+      <h3 id="qr-title">Pay via TNG eWallet / DuitNow QR</h3>
+      <p id="qr-price-note">Scan with Touch 'n Go eWallet or any Malaysian banking app, then send your receipt to receive the ZIP bundle.</p>
+      <div class="qr-frame" id="qr-frame">
+        <img id="qr-img" src="duitnow-qr.jpg" alt="Touch 'n Go eWallet DuitNow QR Code" />
+      </div>
+      <div id="qr-wa-note" style="display:none;font-size:12px;color:var(--muted);background:var(--subtle);padding:9px 11px;border-radius:8px;margin-bottom:10px;">
+        Payment receipt button isn't linked yet — add your WhatsApp number in <code>index.html</code> (<code>WHATSAPP_NUMBER</code>) so buyers can send receipts in one tap.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a id="qr-save-btn" href="duitnow-qr.jpg" download="dayflow-duitnow-qr.jpg" class="btn btn-outline" style="width:100%;">Save QR Image (for mobile scan)</a>
+        <a id="qr-wa-btn" href="#" class="btn btn-primary" style="width:100%;">I've Paid — Send Receipt</a>
+        <button id="qr-close" type="button" class="btn btn-outline" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PAYMENT CONFIG (edit directly in GitHub or locally — never paste secrets in chat)
+    // PAYMENT_MODE options:
+    //   "gateway"    -> Uses automated CHECKOUT_URL (Gumroad / Payhip / ToyyibPay / HitPay)
+    //   "duitnow_qr" -> Opens TNG / DuitNow QR modal using duitnow-qr.jpg
+    const PAYMENT_MODE = "duitnow_qr";
+    const CHECKOUT_URL = "";           // Optional automated checkout URL if switching back to "gateway"
+    const PRICE_LABEL = "RM 29";       // Shown inside DuitNow QR modal
+    const WHATSAPP_NUMBER = "";        // Digits only with country code, e.g. "60123456789"
+    const FEEDBACK_URL = "";           // Optional Google Form / Tally link for Day 1-7 feedback
+    // =========================================================================
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const fb = document.getElementById('feedback-link');
+    if (FEEDBACK_URL) { fb.href = FEEDBACK_URL; fb.target = '_blank'; fb.rel = 'noopener noreferrer'; }
+    else { fb.style.display = 'none'; }
+
+    const modal = document.getElementById('qr-modal');
+    const qrWa = document.getElementById('qr-wa-btn');
+    const qrWaNote = document.getElementById('qr-wa-note');
+
+    document.getElementById('qr-price-note').textContent =
+      `Scan with Touch 'n Go eWallet or any DuitNow app to pay ${PRICE_LABEL}, then send your receipt for delivery.`;
+
+    if (WHATSAPP_NUMBER) {
+      const msg = encodeURIComponent(`Hi! I just paid ${PRICE_LABEL} via TNG/DuitNow QR for the DayFlow Evergreen Bundle. Sending my receipt now.`);
+      qrWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      qrWa.target = '_blank';
+      qrWa.rel = 'noopener noreferrer';
+    } else {
+      qrWa.style.display = 'none';
+      qrWaNote.style.display = 'block';
+    }
+
+    document.getElementById('qr-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('.buy-link').forEach(a => {
+      if (PAYMENT_MODE === 'duitnow_qr') {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          modal.classList.add('open');
+        });
+      } else if (CHECKOUT_URL) {
+        a.href = CHECKOUT_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      } else {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          document.getElementById('setup-msg').style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

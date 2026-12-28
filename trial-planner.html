@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayFlow Free Trial — Live Daily Planner, Habit &amp; Budget App</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #f1f1ed;
+      --border: #e2e2dc;
+      --text: #1c1917;
+      --muted: #6b6862;
+      --accent: #2f5d50;
+      --accent-hover: #244a40;
+      --accent-fg: #ffffff;
+      --accent-soft: #e6f0ec;
+      --danger: #b91c1c;
+      --ok: #15803d;
+      --warn: #b45309;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #121311;
+      --surface: #1b1d1a;
+      --surface-2: #242722;
+      --border: #31352e;
+      --text: #f3f3ef;
+      --muted: #a1a39a;
+      --accent: #5fa08d;
+      --accent-hover: #74b4a1;
+      --accent-fg: #0b1b16;
+      --accent-soft: rgba(95, 160, 141, 0.16);
+      --danger: #f87171;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 22px 16px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-fg);
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    header p { margin: 0; font-size: 12px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: transparent; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; padding: 4px 6px; }
+    .btn-ghost:hover { color: var(--danger); }
+
+    nav.tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 14px 0;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px; scrollbar-width: none;
+    }
+    .tab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+    .sub { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); font-size: 13px; outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--accent); background: var(--surface); }
+    .row { display: flex; gap: 8px; align-items: center; }
+
+    /* Tasks */
+    .task-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+    .task-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+      border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .task-item.done span.txt { text-decoration: line-through; color: var(--muted); }
+    .task-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .task-item span.txt { flex: 1; font-size: 13px; }
+    .pill { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+    /* Habits */
+    .habit-wrap { overflow-x: auto; }
+    table.habits { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.habits th { font-size: 11px; color: var(--muted); font-weight: 700; padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: center; }
+    table.habits th.left, table.habits td.left { text-align: left; min-width: 150px; padding-left: 4px; }
+    table.habits td { padding: 8px 4px; border-bottom: 1px solid var(--border); text-align: center; }
+    .dot-btn {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); cursor: pointer; font-weight: 700; font-size: 12px;
+    }
+    .dot-btn.on { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+
+    /* Budget KPIs */
+    .kpi { padding: 14px; }
+    .kpi span { font-size: 12px; color: var(--muted); display: block; }
+    .kpi strong { font-size: 20px; display: block; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 8px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div style="background:#2f5d50;color:#fff;font-size:12px;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+  <span><strong>Free Trial Preview</strong> — Try DayFlow live in your browser (data stays private on your device).</span>
+  <span style="display:flex;gap:12px;align-items:center;">
+    <a href="index.html" style="color:#fff;text-decoration:underline;font-weight:600;">← Back to Overview</a>
+    <a href="index.html#bundle" style="background:#fff;color:#2f5d50;padding:4px 10px;border-radius:6px;font-weight:700;text-decoration:none;">Get Full Bundle + 4 Printables</a>
+  </span>
+</div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">D</div>
+        <div>
+          <h1>DayFlow</h1>
+          <p>Evergreen Daily Planner, Habits &amp; 50/30/20 Budget</p>
+        </div>
+      </div>
+      <div class="actions">
+        <select id="cur" class="btn" aria-label="Currency">
+          <option value="RM ">MYR (RM)</option>
+          <option value="$">USD ($)</option>
+          <option value="S$">SGD (S$)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+        <button id="theme-btn" type="button" class="btn">Dark Mode</button>
+        <button id="backup-btn" type="button" class="btn">Backup JSON</button>
+        <label class="btn" style="display:inline-flex;align-items:center;">Restore<input id="restore-in" type="file" accept="application/json" class="hidden" /></label>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="today" type="button">Today</button>
+      <button class="tab" data-tab="habits" type="button">Weekly Habits</button>
+      <button class="tab" data-tab="budget" type="button">50/30/20 Budget</button>
+      <button class="tab" data-tab="notes" type="button">Scratchpad</button>
+    </nav>
+
+    <!-- TODAY -->
+    <section id="tab-today" class="stack">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Top Priorities &amp; Tasks</h2>
+          <p class="sub" id="today-date"></p>
+          <form id="task-form" class="row">
+            <input id="task-in" class="input" type="text" placeholder="Add a task..." required />
+            <select id="task-tag" class="select" style="width:110px;">
+              <option value="Top 3">Top 3</option>
+              <option value="Task">Task</option>
+              <option value="Later">Later</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+          <div id="task-list" class="task-list"></div>
+          <div class="row" style="justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted);">
+            <span id="task-count">0 done</span>
+            <button id="clear-done" type="button" class="btn-ghost">Clear completed</button>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2>Daily Reset Reflection</h2>
+            <p class="sub">Saved automatically as you type.</p>
+          </div>
+          <label style="font-size:12px;color:var(--muted);">Main intention for today
+            <input id="ref-intent" class="input" style="margin-top:4px;" type="text" placeholder="e.g. Finish client draft before 4pm" />
+          </label>
+          <label style="font-size:12px;color:var(--muted);">One win from yesterday / today
+            <input id="ref-win" class="input" style="margin-top:4px;" type="text" placeholder="Small wins count" />
+          </label>
+          <label style="font-size:12px;color:var(--muted);">Gratitude / quick note
+            <textarea id="ref-note" class="textarea" rows="3" style="margin-top:4px;" placeholder="Keep it simple..."></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="tab-habits" class="hidden stack">
+      <div class="card">
+        <h2>Weekly Habit Grid</h2>
+        <p class="sub">Tap each square to mark a day complete. Click "New Week" anytime to reset checks while keeping your habits.</p>
+        <form id="habit-form" class="row" style="margin-bottom:14px;flex-wrap:wrap;">
+          <input id="habit-in" class="input" style="flex:1;min-width:180px;" type="text" placeholder="Add habit (e.g. 20 min walk, Read 10 pages)" required />
+          <button type="submit" class="btn btn-primary">Add Habit</button>
+          <button id="reset-week" type="button" class="btn">New Week</button>
+        </form>
+        <div class="habit-wrap">
+          <table class="habits">
+            <thead>
+              <tr><th class="left">Habit</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th><th>Done</th><th></th></tr>
+            </thead>
+            <tbody id="habit-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section id="tab-budget" class="hidden stack">
+      <div class="grid-3">
+        <div class="card kpi">
+          <span>Needs (50% target)</span>
+          <strong id="b-needs" class="tabular">--</strong>
+          <div class="bar"><div id="b-needs-bar" style="width:0%"></div></div>
+        </div>
+        <div class="card kpi">
+          <span>Wants (30% target)</span>
+          <strong id="b-wants" class="tabular">--</strong>
+          <div class="bar"><div id="b-wants-bar" style="width:0%"></div></div>
+        </div>
+        <div class="card kpi">
+          <span>Savings (20% target)</span>
+          <strong id="b-save" class="tabular">--</strong>
+          <div class="bar"><div id="b-save-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;">
+          <div>
+            <h2>Monthly Income &amp; Spending</h2>
+            <p class="sub" style="margin:0;">Simple timeless budget — no bank login required.</p>
+          </div>
+          <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;">
+            Monthly Income
+            <input id="b-income" class="input tabular" style="width:120px;" type="number" min="0" step="50" value="4000" />
+          </label>
+        </div>
+
+        <form id="b-form" class="row" style="flex-wrap:wrap;">
+          <input id="b-desc" class="input" style="flex:2;min-width:160px;" type="text" placeholder="Item (e.g. Rent, Groceries, Savings)" required />
+          <input id="b-amt" class="input tabular" style="width:110px;" type="number" min="0.01" step="0.01" placeholder="Amount" required />
+          <select id="b-cat" class="select" style="width:120px;">
+            <option value="Needs">Needs</option>
+            <option value="Wants">Wants</option>
+            <option value="Savings">Savings</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        <div id="b-list" class="task-list" style="margin-top:0;"></div>
+        <div class="row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:12px;font-size:13px;">
+          <span>Total Allocated: <strong id="b-total" class="tabular">--</strong></span>
+          <span>Unallocated / Left: <strong id="b-left" class="tabular">--</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="tab-notes" class="hidden">
+      <div class="card">
+        <h2>Scratchpad &amp; Brain Dump</h2>
+        <p class="sub">Saved automatically in your browser — works offline forever.</p>
+        <textarea id="scratch" class="textarea" rows="12" placeholder="Write goals, grocery lists, project ideas, links..."></textarea>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast">Saved</div>
+
+  <script>
+    (() => {
+      const KEY = 'dayflow_v1';
+      const def = () => ({
+        theme: 'light', cur: 'RM ', tab: 'today',
+        tasks: [
+          { id: 1, txt: 'Choose top 3 priorities for today', tag: 'Top 3', done: false },
+          { id: 2, txt: 'Check weekly habit streak', tag: 'Task', done: false }
+        ],
+        ref: { intent: '', win: '', note: '' },
+        habits: [
+          { id: 1, name: 'Drink 8 cups of water', days: [1,1,0,0,0,0,0] },
+          { id: 2, name: '20 min walk / exercise', days: [1,0,0,0,0,0,0] },
+          { id: 3, name: 'No screens 30m before sleep', days: [0,0,0,0,0,0,0] }
+        ],
+        income: 4000,
+        budget: [
+          { id: 1, desc: 'Rent / Housing', amt: 1200, cat: 'Needs' },
+          { id: 2, desc: 'Groceries & Food', amt: 600, cat: 'Needs' },
+          { id: 3, desc: 'Emergency Fund', amt: 800, cat: 'Savings' },
+          { id: 4, desc: 'Dining & Fun', amt: 350, cat: 'Wants' }
+        ],
+        scratch: ''
+      });
+      let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || def(); } catch { return def(); } })();
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      const money = v => state.cur + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      let tT; const toast = m => { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => el.classList.remove('show'), 1800); };
+
+      $('today-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+      const setTheme = t => { state.theme = t; document.documentElement.setAttribute('data-theme', t); $('theme-btn').textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode'; save(); };
+      $('theme-btn').onclick = () => setTheme(state.theme === 'dark' ? 'light' : 'dark');
+
+      const setTab = tab => {
+        state.tab = tab; save();
+        ['today','habits','budget','notes'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== tab));
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      };
+      document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
+      $('cur').value = state.cur;
+      $('cur').onchange = e => { state.cur = e.target.value; save(); renderBudget(); };
+
+      // Tasks
+      function renderTasks() {
+        $('task-list').innerHTML = state.tasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <input type="checkbox" ${t.done ? 'checked' : ''} data-id="${t.id}" class="t-chk" />
+            <span class="txt">${esc(t.txt)}</span>
+            <span class="pill">${esc(t.tag)}</span>
+            <button type="button" class="btn-ghost t-del" data-id="${t.id}">×</button>
+          </div>
+        `).join('');
+        $('task-count').textContent = `${state.tasks.filter(t => t.done).length} of ${state.tasks.length} done`;
+        document.querySelectorAll('.t-chk').forEach(el => el.onchange = () => {
+          const x = state.tasks.find(i => i.id == el.dataset.id); if (x) { x.done = el.checked; save(); renderTasks(); }
+        });
+        document.querySelectorAll('.t-del').forEach(el => el.onclick = () => {
+          state.tasks = state.tasks.filter(i => i.id != el.dataset.id); save(); renderTasks();
+        });
+      }
+      $('task-form').onsubmit = e => {
+        e.preventDefault();
+        const txt = $('task-in').value.trim(); if (!txt) return;
+        state.tasks.unshift({ id: Date.now(), txt, tag: $('task-tag').value, done: false });
+        $('task-in').value = ''; save(); renderTasks();
+      };
+      $('clear-done').onclick = () => { state.tasks = state.tasks.filter(t => !t.done); save(); renderTasks(); };
+
+      ['intent','win','note'].forEach(k => {
+        $('ref-' + k).value = state.ref[k] || '';
+        $('ref-' + k).oninput = e => { state.ref[k] = e.target.value; save(); };
+      });
+      $('scratch').value = state.scratch || '';
+      $('scratch').oninput = e => { state.scratch = e.target.value; save(); };
+
+      // Habits
+      function renderHabits() {
+        $('habit-body').innerHTML = state.habits.map(h => {
+          const done = h.days.reduce((a, b) => a + b, 0);
+          return `<tr>
+            <td class="left"><strong>${esc(h.name)}</strong></td>
+            ${h.days.map((v, i) => `<td><button type="button" class="dot-btn ${v ? 'on' : ''}" data-id="${h.id}" data-d="${i}">${v ? '✓' : ''}</button></td>`).join('')}
+            <td class="tabular"><strong>${done}/7</strong></td>
+            <td><button type="button" class="btn-ghost h-del" data-id="${h.id}">×</button></td>
+          </tr>`;
+        }).join('');
+        document.querySelectorAll('.dot-btn').forEach(b => b.onclick = () => {
+          const h = state.habits.find(x => x.id == b.dataset.id);
+          if (h) { h.days[b.dataset.d] = h.days[b.dataset.d] ? 0 : 1; save(); renderHabits(); }
+        });
+        document.querySelectorAll('.h-del').forEach(b => b.onclick = () => {
+          state.habits = state.habits.filter(x => x.id != b.dataset.id); save(); renderHabits();
+        });
+      }
+      $('habit-form').onsubmit = e => {
+        e.preventDefault();
+        const name = $('habit-in').value.trim(); if (!name) return;
+        state.habits.push({ id: Date.now(), name, days: [0,0,0,0,0,0,0] });
+        $('habit-in').value = ''; save(); renderHabits();
+      };
+      $('reset-week').onclick = () => { state.habits.forEach(h => h.days = [0,0,0,0,0,0,0]); save(); renderHabits(); toast('Fresh week started'); };
+
+      // Budget
+      $('b-income').value = state.income || 0;
+      $('b-income').oninput = e => { state.income = parseFloat(e.target.value) || 0; save(); renderBudget(); };
+      function renderBudget() {
+        const inc = Math.max(0, state.income || 0);
+        const sum = c => state.budget.filter(x => x.cat === c).reduce((a, b) => a + b.amt, 0);
+        const n = sum('Needs'), w = sum('Wants'), s = sum('Savings');
+        const tot = n + w + s, left = inc - tot;
+        const pct = (v, r) => inc > 0 ? Math.min(100, (v / (inc * r)) * 100) : 0;
+
+        $('b-needs').textContent = money(n); $('b-needs-bar').style.width = pct(n, 0.5) + '%';
+        $('b-wants').textContent = money(w); $('b-wants-bar').style.width = pct(w, 0.3) + '%';
+        $('b-save').textContent = money(s);  $('b-save-bar').style.width = pct(s, 0.2) + '%';
+        $('b-total').textContent = money(tot);
+        $('b-left').textContent = money(left);
+        $('b-left').style.color = left >= 0 ? 'var(--ok)' : 'var(--danger)';
+
+        $('b-list').innerHTML = state.budget.map(x => `
+          <div class="task-item">
+            <span class="txt">${esc(x.desc)}</span>
+            <span class="pill">${esc(x.cat)}</span>
+            <strong class="tabular" style="font-size:13px;">${money(x.amt)}</strong>
+            <button type="button" class="btn-ghost b-del" data-id="${x.id}">×</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.b-del').forEach(b => b.onclick = () => {
+          state.budget = state.budget.filter(i => i.id != b.dataset.id); save(); renderBudget();
+        });
+      }
+      $('b-form').onsubmit = e => {
+        e.preventDefault();
+        const desc = $('b-desc').value.trim(), amt = parseFloat($('b-amt').value);
+        if (!desc || !amt || amt <= 0) return;
+        state.budget.push({ id: Date.now(), desc, amt, cat: $('b-cat').value });
+        $('b-desc').value = ''; $('b-amt').value = ''; save(); renderBudget();
+      };
+
+      // Backup / Restore
+      $('backup-btn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dayflow-backup.json'; a.click(); toast('Backup saved');
+      };
+      $('restore-in').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            state = { ...def(), ...JSON.parse(r.result) }; save();
+            setTheme(state.theme); $('cur').value = state.cur; $('b-income').value = state.income;
+            $('scratch').value = state.scratch || '';
+            ['intent','win','note'].forEach(k => $('ref-' + k).value = state.ref[k] || '');
+            renderTasks(); renderHabits(); renderBudget(); toast('Backup restored');
+          } catch { toast('Invalid file'); }
+        };
+        r.readAsText(f);
+      };
+
+      setTheme(state.theme); setTab(state.tab); renderTasks(); renderHabits(); renderBudget();
+    })();
+  </script>
+</body>
+</html>
